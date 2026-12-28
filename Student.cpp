@@ -4,7 +4,7 @@
 
 //Constructor
 
-Student::Student(int s_id , string s_name , int s_age , float s_marks , float s_cgpa){
+student::student(int s_id , string s_name , int s_age , float s_marks , float s_cgpa){
     if(s_id <= 0){
         throw invalid_argument("Student id must be positive");
     }
@@ -13,7 +13,7 @@ Student::Student(int s_id , string s_name , int s_age , float s_marks , float s_
         throw invalid_argument("Student name cannot be empty");
     }
     
-    if(s_age <= 17 && s_age > 26){
+    if(s_age < 18 || s_age > 25){
         throw invalid_argument("Student age must be between 18 and 25");
     }
 
@@ -35,50 +35,50 @@ Student::Student(int s_id , string s_name , int s_age , float s_marks , float s_
 
 //Getter function
 
-int Student::get_id() const{
+int student::get_id() const{
     return id;
 }
 
-string Student:: get_name() const{
+string student:: get_name() const{
     return name;
 }
 
-int Student::get_age() const{
+int student::get_age() const{
     return age;
 }
 
-float Student::get_marks() const{
+float student::get_marks() const{
     return marks;
 }
 
-float Student::get_cgpa() const{
+float student::get_cgpa() const{
     return cgpa;
 }
 
 //setter functions
 
-void Student::set_name(string studentName){
-    if(studentName.empty() || studentName.find_first_not_of("\t\r\n") == string::npos){
+void student::set_name(string studentName){
+    if(studentName.empty() || studentName.find_first_not_of(" \t\r\n") == string::npos){
         throw invalid_argument("Student name cannot be empty");
     }
 
     name=std::move(studentName);
 }
 
-void Student::set_age(int studentAge){
-    if(s_age <= 17 && s_age > 26){
+void student::set_age(int studentAge){
+    if(studentAge < 18 || studentAge > 25){
         throw invalid_argument("Student age must be between 18 and 25");
     }
     age=studentAge;
 }
-void Student::set_marks(float studentMarks){
+void student::set_marks(float studentMarks){
     if(studentMarks < 0 || studentMarks > 100){
         throw invalid_argument("Marks must be between 0 and 100");
     }
     marks=studentMarks;
 }
 
-void Student::setCGPA(float studentCGPA){
+void student::set_cgpa(float studentCGPA){
     if(studentCGPA < 0 || studentCGPA > 10){
         throw invalid_argument("CGPA must be between 0 and 10");
     }

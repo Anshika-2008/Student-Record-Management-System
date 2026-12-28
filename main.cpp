@@ -1,4 +1,9 @@
-#include<stdio.h>
+#include <iostream>
+#include <vector> 
+
+#include "Student.h"
+#include "FileHandler.h"
+
 using namespace std;
 
 //ifstream file("students.txt"); 
@@ -6,17 +11,6 @@ using namespace std;
 //ofstream file("students.txt");
 // ofstream creates or opens a file for writing.
 
-
-
-
-//new datatype student which all properties of a student
-struct student{
-    int id;
-    string name;
-    int age;
-    float marks;
-    float cgpa;
-}
 
 class studentManagement{
 
@@ -63,5 +57,18 @@ class studentManagement{
 
 int main(){
     vector<student> students;   // stores multiple students data
+
+    bool loaded = FileHandler::loadFromFile( students , "students.txt");
+
+    if(loaded){
+        cout << "File loaded successfully!👍🎉\n";
+        cout << "Total students: " << students.size() << "\n";
+    }
+    else{
+        cout << "Unable to load the file!💔\n";
+    }
+    // cout << "Student Record Management System\n";
+
+    return 0;
 
 }

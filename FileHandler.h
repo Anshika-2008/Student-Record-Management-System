@@ -8,12 +8,12 @@
 class FileHandler{
     public:
     static bool saveToFile(
-        const std::vector<Student>& students,
+        const std::vector<student>& students,
         const std::string& filename
     );
 
     static bool loadFromFile(
-        std::vector<Student>& students,
+        std::vector<student>& students,
         const std::string& filename
     );
 };

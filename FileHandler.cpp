@@ -1,9 +1,9 @@
 #include "FileHandler.h"
-
+#include <iostream>
 #include <utility>
 #include <fstream>
 #include <iomanip>
-#include <stdexcept>
+#include <exception>
 
 //Save student records into a file
 
@@ -19,12 +19,12 @@ bool FileHandler::saveToFile(
     }
 
     //Write each student's info
-    for(const student& Student : students){
-        file << Student.get_id() << " "
-        << std::quoted(Student.get_name()) <<" "
-        <<Student.get_age() << " "
-        << Student.get_marks() << " "
-        << Student.get_cgpa() << "\n";
+    for(const student& s : students){
+        file << s.get_id() << " "
+        << std::quoted(s.get_name()) <<" "
+        <<s.get_age() << " "
+        << s.get_marks() << " "
+        << s.get_cgpa() << "\n";
     }
 
     //check whether writing was successful
@@ -53,8 +53,10 @@ bool FileHandler::loadFromFile(
 
         createFile.close();
 
+        students.clear();
+
         return true;
-        
+
     }
 
     //temporary vector to store loaded records
@@ -70,15 +72,15 @@ bool FileHandler::loadFromFile(
         while(file >> id){
 
             //read remaining student info
-            if(!(file >> std::quoted(name) 
-                    >> age
-                    >> marks
-                    >> cgpa)){
+            if(!(file >> std::quoted(name) >> age >> marks >> cgpa)){
                 return false;
             }
 
-            //create student object and add it to temporary vector
-            loadedStudents.emplace_back(id, name , age , marks , cgpa);
+            //create a student object
+            student s(id , name , age , marks , cgpa);
+
+            // add object to temporary vector
+            loadedStudents.push_back(s);
         }
 
         if(!file.eof()){
@@ -86,7 +88,8 @@ bool FileHandler::loadFromFile(
         }
     }
 
-    catch (const std::exception&){
+    catch (const std::exception& e){
+        std::cerr << "Loading error: " << e.what() << '\n';
         return false;
     }
 

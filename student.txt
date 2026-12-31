@@ -1,2 +1,0 @@
-101 "Anshika Porwal" 20 92.5 9.2
-102 "Rahul kumar" 21 85 8.7

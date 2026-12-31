@@ -1,4 +1,5 @@
 #include <iostream>
+#include "StudentManagement.h"
 #include <vector> 
 
 #include "Student.h"
@@ -11,63 +12,14 @@ using namespace std;
 //ofstream file("students.txt");
 // ofstream creates or opens a file for writing.
 
-
-class studentManagement{
-
-    void add_Student(){
-        
-    }
-
-    void display_Student(){
-
-    }
-
-    void delete_Student(){
-
-    }
-
-    void search_Student(){
-
-    }
-
-    void update_Student(){
-
-    }
-
-    void sort_Student(){
-
-    }
-
-    void generate_Rankings(){
-
-    }
-
-    void statistics(){
-
-    }
-
-    void save_Records(){
-
-    }
-
-    void exit(){
-
-    }
-};
-
 int main(){
-    vector<student> students;   // stores multiple students data
+    StudentManagement manager;
 
-    bool loaded = FileHandler::loadFromFile( students , "students.txt");
+    cout << "\nStudent Record Management System\n";
 
-    if(loaded){
-        cout << "File loaded successfully!👍🎉\n";
-        cout << "Total students: " << students.size() << "\n";
-    }
-    else{
-        cout << "Unable to load the file!💔\n";
-    }
-    // cout << "Student Record Management System\n";
+    manager.addStudent();
+    manager.displayStudent();
+    manager.searchStudent();
 
     return 0;
 

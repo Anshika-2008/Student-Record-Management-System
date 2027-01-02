@@ -135,3 +135,126 @@ void StudentManagement::searchStudent(){
         cout << "\nStudent with ID " << searchID << " not found!\n";
     }
 }
+
+//Implement updatestudent
+
+void StudentManagement::updateStudent() {
+
+    if (students.empty()) {
+        cout << "\nNo student records available!\n";
+        return;
+    }
+
+    int searchID;
+
+    cout << "\nEnter Student ID to update: ";
+    cin >> searchID;
+
+    for (student& s : students) {
+
+        if (s.get_id() == searchID) {
+
+            string name;
+            int age;
+            float marks, cgpa;
+
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            cout << "Enter new name: ";
+            getline(cin, name);
+
+            cout << "Enter new age: ";
+            cin >> age;
+
+            cout << "Enter new marks: ";
+            cin >> marks;
+
+            cout << "Enter new CGPA: ";
+            cin >> cgpa;
+
+            try {
+
+                // Update a temporary copy first
+                student updated = s;
+
+                updated.set_name(name);
+                updated.set_age(age);
+                updated.set_marks(marks);
+                updated.set_cgpa(cgpa);
+
+                // Replace original only after validation
+                student original = s;
+
+                s = updated;
+
+                if (FileHandler::saveToFile(students, filename)) {
+                    cout << "\nStudent updated successfully!\n";
+                }
+                else {
+                    s = original;
+                    cout << "\nUnable to save updated records!\n";
+                }
+
+            }
+            catch (const exception& e) {
+                cout << "\nError: " << e.what() << '\n';
+            }
+
+            return;
+        }
+    }
+
+    cout << "\nStudent with ID " << searchID << " not found!\n";
+
+}
+
+
+//implement deleteStudent()
+void StudentManagement::deleteStudent(){
+    //Step1: Check whether records exist
+    if(students.empty()){
+        cout << "\nNo student records available!\n";
+        return;
+    }
+
+    int searchID;
+
+    cout << "\nENter studentID to delete: ";
+    cin >> searchID;
+
+    //Step2: Search for the student
+    for(auto it = students.begin() ; it != students.end() ;it++){
+
+        if(it->get_id() == searchID){
+
+            //Step3: keep a backup
+            vector<student> originalStudents = students;
+
+            //step4: Delete the student
+            students.erase(it);
+
+            //Step5: Save updated records
+            if(FileHandler:: saveToFile(students,filename)){
+                cout << "\nStudent deleted successfully!\n";
+            }
+            else{
+
+                //Restore original records if saving fails
+                students = originalStudents;
+
+                cout <<"\nUnable to save changes. " 
+                    <<"Student deletion cancelled!\n";
+            }
+
+            return;
+        } 
+
+        //Step6: Student not found
+        cout <<"\nStudent with ID " << searchID
+        <<" not found!\n";
+    }
+
+}
+
+
+    
